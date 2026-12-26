@@ -177,7 +177,7 @@ def laguerre(dataframe, gamma=0.75, smooth=1, debug=False) -> Series:
         else:
             lrsi_l.append(0)
 
-    return Series(lrsi_l)
+    return Series(lrsi_l, index=df.index)
 
 
 ########################################

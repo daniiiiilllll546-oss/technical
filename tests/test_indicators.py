@@ -131,3 +131,13 @@ def test_rma_short_dataframe():
     dataframe = DataFrame({"close": numpy.array([1.0, 2.0, 3.0])})
 
     assert rma(dataframe, 5).isna().all()
+
+
+def test_laguerre_keeps_dataframe_index(testdata_1m_btc):
+    from technical.indicators import laguerre
+
+    dataframe = testdata_1m_btc.set_index("date", drop=False)
+
+    dataframe["lrsi"] = laguerre(dataframe)
+
+    assert dataframe["lrsi"].notna().all()
